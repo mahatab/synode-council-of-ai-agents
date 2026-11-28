@@ -4,18 +4,31 @@ import { Scale, Copy, Check } from 'lucide-react';
 import StreamingText from './StreamingText';
 import ThinkingIndicator from './ThinkingIndicator';
 
+import { useCatalogProviders } from '../../stores/modelCatalogStore';
+import { prettifyModelId } from '../../lib/modelCatalog';
+
 interface MasterVerdictProps {
   content: string;
+  /** Provider and model id of the master model that wrote (or is writing) the verdict. */
+  provider?: string;
+  model?: string;
   isStreaming?: boolean;
   isThinking?: boolean;
 }
 
 export default function MasterVerdict({
   content,
+  provider,
+  model,
   isStreaming = false,
   isThinking = false,
 }: MasterVerdictProps) {
   const [copied, setCopied] = useState(false);
+  const providers = useCatalogProviders();
+  const modelName = model
+    ? providers.find((p) => p.id === provider)?.models.find((m) => m.id === model)?.name ??
+      prettifyModelId(model)
+    : '';
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(content);
@@ -39,6 +52,16 @@ export default function MasterVerdict({
               <span className="text-sm font-bold text-[var(--color-accent)] uppercase tracking-wide">
                 Final Verdict
               </span>
+              {modelName && (
+                <span className="text-sm font-semibold text-[var(--color-text-primary)]">
+                  {modelName}
+                </span>
+              )}
+              {modelName && provider && (
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-[var(--color-accent)]/15 text-[var(--color-accent)]">
+                  {provider === 'lmstudio' ? 'LM Studio' : provider}
+                </span>
+              )}
               {content && !isThinking && (
                 <button
                   onClick={handleCopy}
@@ -51,7 +74,7 @@ export default function MasterVerdict({
             </div>
 
             {isThinking && !content ? (
-              <ThinkingIndicator modelName="Master Judge" color="var(--color-accent)" />
+              <ThinkingIndicator modelName={modelName || 'Master Judge'} color="var(--color-accent)" />
             ) : (
               <StreamingText content={content} isStreaming={isStreaming} />
             )}

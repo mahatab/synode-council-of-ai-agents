@@ -382,7 +382,12 @@ export default function ChatView() {
                 }
                 if (entry.role === 'master_verdict') {
                   return (
-                    <MasterVerdict key={`verdict-${i}`} content={entry.content} />
+                    <MasterVerdict
+                      key={`verdict-${i}`}
+                      content={entry.content}
+                      provider={entry.provider}
+                      model={entry.model}
+                    />
                   );
                 }
                 if (entry.role === 'follow_up_question') {
@@ -470,6 +475,8 @@ export default function ChatView() {
             {council.state === 'master_verdict' && (
               <MasterVerdict
                 content={council.currentStreamContent}
+                provider={(activeSession?.councilConfig.masterModel ?? settings.masterModel).provider}
+                model={(activeSession?.councilConfig.masterModel ?? settings.masterModel).model}
                 isStreaming={true}
                 isThinking={!council.currentStreamContent}
               />
