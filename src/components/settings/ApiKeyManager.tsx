@@ -6,6 +6,7 @@ import { PROVIDERS } from '../../types';
 import type { ProviderInfo } from '../../types';
 import * as tauri from '../../lib/tauri';
 import { useModelCatalogStore } from '../../stores/modelCatalogStore';
+import { credentialStoreName } from '../../lib/platform';
 
 export default function ApiKeyManager() {
   const [keyStates, setKeyStates] = useState<
@@ -72,7 +73,7 @@ export default function ApiKeyManager() {
         API Keys
       </h3>
       <p className="text-xs text-[var(--color-text-tertiary)] mb-4">
-        Keys are stored securely in macOS Keychain
+        Keys are stored securely in {credentialStoreName()}
       </p>
 
       {PROVIDERS.filter(p => p.id !== 'lmstudio').map((provider) => {

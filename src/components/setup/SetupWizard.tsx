@@ -7,6 +7,7 @@ import { useSettingsStore } from '../../stores/settingsStore';
 import { PROVIDERS, getProviderColor } from '../../types';
 import type { Provider, ModelConfig, MasterModelConfig } from '../../types';
 import * as tauri from '../../lib/tauri';
+import { credentialStoreName } from '../../lib/platform';
 
 type Step = 'welcome' | 'models' | 'keys' | 'master' | 'complete';
 
@@ -219,7 +220,7 @@ export default function SetupWizard() {
                 </h2>
                 <p className="text-sm text-[var(--color-text-secondary)] mb-6">
                   Provide API keys for your selected providers. Keys are stored
-                  securely in macOS Keychain.
+                  securely in {credentialStoreName()}.
                 </p>
 
                 <div className="space-y-4 mb-6 max-h-[350px] overflow-y-auto">
