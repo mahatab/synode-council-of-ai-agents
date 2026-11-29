@@ -13,6 +13,7 @@ import type {
   UsageData,
 } from '../types';
 import * as tauri from '../lib/tauri';
+import { modelSupportsWebSearch } from '../types';
 
 interface CouncilStoreState {
   state: CouncilState;
@@ -744,7 +745,9 @@ ${JSON.stringify(
         masterSystemPrompt,
         masterApiKey,
         streamId,
-        false,
+        // The master checks the council's claims against the web too, when
+        // internet access is on and its model supports it.
+        webSearchEnabled && modelSupportsWebSearch(masterModel.provider, masterModel.model),
       );
 
       unlisten();
