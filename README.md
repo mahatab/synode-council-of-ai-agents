@@ -122,17 +122,16 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 - **Setup wizard** with built-in API key instructions for each provider
 - **External links** — URLs in model responses open in the system default browser
 
+## Demo
+
+<p align="center">
+  <a href="https://synode-landing.web.app/videos/synode-demo.mp4">
+    <img src="docs/images/demo-video.jpg" alt="Play the Synode demo video: setting up a council, the models disagreeing, and the master model's verdict" width="700" />
+  </a>
+</p>
+<p align="center"><em>▶ Watch the one-minute demo — build a council, watch the models disagree, get one verdict</em></p>
+
 ## Screenshots
-
-<p align="center">
-  <img src="docs/images/screenshots/hero-7.png" alt="Synode app showing a council discussion with multiple AI models and a master verdict" width="700" />
-</p>
-<p align="center"><em>Many models, one verdict — watch your council think through the problem, then @mention anyone to keep talking</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/direct-chat.png" alt="Synode Direct Chat mode showing the agent picker with a searchable grid of AI models" width="700" />
-</p>
-<p align="center"><em>Direct Chat — pick any model for a 1-on-1 conversation, with every available model at your fingertips</em></p>
 
 <p align="center">
   <img src="docs/images/screenshots/settings-3.png" alt="Synode settings showing the council models, the Check for new models button, and the master model" width="700" />
@@ -140,23 +139,9 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 <p align="center"><em>Configure your council — choose from 8 providers and their current models, with API keys secured in your OS credential store</em></p>
 
 <p align="center">
-  <img src="docs/images/screenshots/lmstudio.png" alt="Synode Local Models settings showing LM Studio integration with setup guide and server status" width="700" />
-</p>
-<p align="center"><em>Local Models — run AI models on your own machine via LM Studio, with setup guide and live server status</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/telegram.png" alt="Synode Telegram bot integration settings" width="700" />
-</p>
-<p align="center"><em>Telegram Integration — chat with your council from any device via a built-in Telegram bot</em></p>
-
-<p align="center">
   <img src="docs/images/screenshots/advanced-settings-4.png" alt="Synode advanced settings showing prompt engineering modes" width="700" />
 </p>
 <p align="center"><em>Control your council with prompt engineering modes</em></p>
-
-### Demo
-
-▶️ [Watch the demo video](https://youtu.be/BvqSjLuyTaA?si=UF8waoQEv-GQ2JNj) *(recorded on an earlier version)*
 
 ## Supported Providers
 
