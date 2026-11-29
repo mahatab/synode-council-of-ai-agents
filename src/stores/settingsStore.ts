@@ -26,7 +26,7 @@ const defaultSettings: AppSettings = {
   sessionSavePath: null,
   setupCompleted: false,
   telegramEnabled: false,
-  internetAccessEnabled: false,
+  internetAccessEnabled: true,
 };
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({

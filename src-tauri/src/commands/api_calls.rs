@@ -1,6 +1,7 @@
 use futures::StreamExt;
 use tauri::{command, AppHandle, Emitter};
 
+use council_core::chat::model_supports_web_search;
 use council_core::models::config::{ChatMessage, Provider, StreamChatResult, StreamToken, UsageData};
 use council_core::providers::{
     anthropic::AnthropicProvider, cohere::CohereProvider, deepseek::DeepSeekProvider,
@@ -20,7 +21,10 @@ pub async fn stream_chat(
     stream_id: String,
     web_search_enabled: Option<bool>,
 ) -> Result<StreamChatResult, String> {
-    let web_search_enabled = web_search_enabled.unwrap_or(false);
+    // A model with no web search of its own gets a plain request: no search
+    // tool and no note telling it to search.
+    let web_search_enabled =
+        web_search_enabled.unwrap_or(false) && model_supports_web_search(&provider, &model);
     let event_name = format!("stream-token-{}", stream_id);
 
     // When web search is enabled, append a note to the system prompt instructing

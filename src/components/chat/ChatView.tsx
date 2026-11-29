@@ -57,10 +57,12 @@ export default function ChatView() {
     settingsRef.current = settings;
   }, [saveCurrentSession, updateActiveSession, settings]);
 
-  // When internet access is enabled, exclude models that don't support web search
-  const activeModels = settings.internetAccessEnabled
-    ? settings.councilModels.filter(m => modelSupportsWebSearch(m.provider, m.model))
-    : settings.councilModels;
+  // Every council model takes part. With internet access on, the ones that
+  // cannot search the web answer from their own knowledge.
+  const activeModels = settings.councilModels;
+  const modelsWithoutSearch = settings.internetAccessEnabled
+    ? settings.councilModels.filter(m => !modelSupportsWebSearch(m.provider, m.model))
+    : [];
 
   // Sync entries from active session (setState during render pattern)
   const activeSessionId = activeSession?.id;
@@ -319,28 +321,19 @@ export default function ChatView() {
                   together. Each model provides its unique perspective before a
                   master model delivers the final verdict.
                 </p>
-                {!hasModels && settings.internetAccessEnabled && settings.councilModels.length > 0 ? (
-                  <p className="text-sm text-amber-500">
-                    Internet access is enabled but none of your council models support web search. Disable internet access or add models with web search capability.
-                  </p>
-                ) : !hasModels ? (
+                {!hasModels ? (
                   <p className="text-sm text-[var(--color-accent)]">
                     Set up your council models in Settings to get started.
                   </p>
-                ) : settings.internetAccessEnabled && activeModels.length < settings.councilModels.length ? (
-                  <div className="mt-2 px-4 py-2.5 rounded-[var(--radius-md)] bg-amber-500/10 border border-amber-500/20 inline-block">
-                    <p className="text-xs text-amber-500">
-                      <span className="font-medium">
-                        {settings.councilModels.length - activeModels.length} of {settings.councilModels.length} model{settings.councilModels.length > 1 ? 's' : ''} excluded
+                ) : modelsWithoutSearch.length > 0 ? (
+                  <div className="mt-2 px-4 py-2.5 rounded-[var(--radius-md)] bg-[var(--color-bg-secondary)] border border-[var(--color-border-primary)] inline-block">
+                    <p className="text-xs text-[var(--color-text-tertiary)]">
+                      <span className="font-medium text-[var(--color-text-secondary)]">
+                        {modelsWithoutSearch.map(m => m.displayName).join(', ')}
                       </span>
-                      {' — '}
-                      {settings.councilModels
-                        .filter(m => !modelSupportsWebSearch(m.provider, m.model))
-                        .map(m => m.displayName)
-                        .join(', ')
-                      }
                       {' '}
-                      {settings.councilModels.length - activeModels.length > 1 ? "don't" : "doesn't"} support web search
+                      can't search the web and will answer from{' '}
+                      {modelsWithoutSearch.length > 1 ? 'their' : 'its'} own knowledge.
                     </p>
                   </div>
                 ) : null}

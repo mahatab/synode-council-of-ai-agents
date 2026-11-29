@@ -144,7 +144,7 @@ impl Default for AppSettings {
             session_save_path: None,
             setup_completed: false,
             telegram_enabled: false,
-            internet_access_enabled: false,
+            internet_access_enabled: true,
             lm_studio_base_url: None,
         }
     }
