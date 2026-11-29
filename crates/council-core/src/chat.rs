@@ -106,6 +106,11 @@ async fn create_stream(
     api_key: &str,
     web_search_enabled: bool,
 ) -> Result<TokenStream> {
+    // Internet access is one switch for the whole council. A model with no web
+    // search of its own still takes part: it gets a plain request, without the
+    // search tool and without the note telling it to search.
+    let web_search_enabled = web_search_enabled && model_supports_web_search(provider, model);
+
     // When web search is enabled, append a note to the system prompt instructing
     // the model to actively use its search tool rather than relying on training data.
     let enhanced_prompt: Option<String>;

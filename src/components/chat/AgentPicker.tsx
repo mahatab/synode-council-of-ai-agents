@@ -147,8 +147,8 @@ export default function AgentPicker({ onSelect }: AgentPickerProps) {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[400px] overflow-y-auto">
           {sorted.map((m) => {
             const hasKey = availableProviders.has(m.provider);
-            const blockedByWebSearch = internetAccessEnabled && !m.webSearch;
-            const isAvailable = hasKey && !blockedByWebSearch;
+            const noWebSearch = internetAccessEnabled && !m.webSearch;
+            const isAvailable = hasKey;
             return (
               <button
                 key={`${m.provider}-${m.model}`}
@@ -184,7 +184,7 @@ export default function AgentPicker({ onSelect }: AgentPickerProps) {
                     ) : (
                       m.providerName
                     )}
-                    {blockedByWebSearch ? ' · No web search' : !hasKey ? ' · No API key' : ''}
+                    {!hasKey ? ' · No API key' : noWebSearch ? ' · No web search' : ''}
                   </p>
                 </div>
               </button>

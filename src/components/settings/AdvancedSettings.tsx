@@ -81,7 +81,7 @@ export default function AdvancedSettings() {
             Enabled
           </span>
           <p className="text-xs text-[var(--color-text-tertiary)] mt-1">
-            Models will search the web when answering. DeepSeek, Mistral, Together AI, and Cohere do not support web search and will be unavailable.
+            Models search the web when answering. DeepSeek, Mistral, Together AI, Cohere and local models can't search; they still take part and answer from their own knowledge.
           </p>
         </button>
         <button

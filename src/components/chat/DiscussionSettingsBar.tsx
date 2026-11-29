@@ -131,7 +131,7 @@ export default function DiscussionSettingsBar() {
                 <div className="relative">
                   <button
                     onClick={() => setOpenTooltip(openTooltip === 'internet' ? null : 'internet')}
-                    className="p-0.5 rounded text-amber-500 hover:text-amber-400 transition-colors"
+                    className="p-0.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-colors"
                   >
                     <Info size={12} />
                   </button>
@@ -143,11 +143,11 @@ export default function DiscussionSettingsBar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 4 }}
                       >
-                        <p className="text-xs text-amber-500 font-medium mb-1">
-                          {skippedModels.length} model{skippedModels.length > 1 ? 's' : ''} excluded
+                        <p className="text-xs text-[var(--color-text-primary)] font-medium mb-1">
+                          {skippedModels.length} model{skippedModels.length > 1 ? 's' : ''} without web search
                         </p>
                         <p className="text-xs text-[var(--color-text-secondary)] mb-2">
-                          These models don't support web search and won't participate in the council:
+                          These models can't search the web. They still take part and answer from their own knowledge:
                         </p>
                         <ul className="space-y-0.5">
                           {skippedModels.map(m => (
