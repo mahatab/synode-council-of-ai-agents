@@ -26,8 +26,8 @@
 </p>
 
 <p align="center">
-  <strong>New in v0.5.1:</strong> internet access is on by default, the master model checks the council's claims on the web,<br />
-  and the verdict shows which model wrote it.
+  <strong>New in v0.5:</strong> always-current model lists. Synode asks each provider which models it offers,<br />
+  so a new model shows up the day it is released, with no app update.
   <a href="https://github.com/mahatab/synode-council-of-ai-agents/releases/tag/v0.5.1">Release notes</a>
 </p>
 
