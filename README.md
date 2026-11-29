@@ -125,8 +125,8 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 ## Demo
 
 <p align="center">
-  <a href="https://synode-landing.web.app/videos/synode-demo.mp4">
-    <img src="docs/images/demo-video.jpg" alt="Play the Synode demo video: setting up a council, the models disagreeing, and the master model's verdict" width="700" />
+  <a href="https://synode-landing.web.app/videos/synode-demo-v3.mp4">
+    <img src="docs/images/demo-video-v3.jpg" alt="Play the Synode demo video: setting up a council, the models disagreeing, and the master model's verdict" width="700" />
   </a>
 </p>
 <p align="center"><em>▶ Watch the one-minute demo — build a council, watch the models disagree, get one verdict</em></p>
