@@ -131,18 +131,6 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 </p>
 <p align="center"><em>▶ Watch the one-minute demo — build a council, watch the models disagree, get one verdict</em></p>
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/images/screenshots/settings-3.png" alt="Synode settings showing the council models, the Check for new models button, and the master model" width="700" />
-</p>
-<p align="center"><em>Configure your council — choose from 8 providers and their current models, with API keys secured in your OS credential store</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/advanced-settings-4.png" alt="Synode advanced settings showing prompt engineering modes" width="700" />
-</p>
-<p align="center"><em>Control your council with prompt engineering modes</em></p>
-
 ## Supported Providers
 
 | Provider | Models | Web Search |
