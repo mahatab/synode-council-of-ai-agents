@@ -100,7 +100,9 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 ### Internet Access (Web Search)
 - **Live web search** — models can search the web for up-to-date information when answering
 - **4 supported providers** — Anthropic (`web_search` tool), Google (`google_search` grounding), OpenAI (Responses API), xAI (Responses API, Grok 4 family)
-- **Automatic model filtering** — unsupported providers (DeepSeek, Mistral, Together AI, Cohere) are excluded from council when internet is enabled, with amber warnings showing which models are skipped
+- **On by default** — new installs start with internet access on
+- **Nobody is left out** — models without web search (DeepSeek, Mistral, Together AI, Cohere, local models) still take part and answer from their own knowledge; the council screen says which ones
+- **The master checks too** — the master model can search the web to verify what the council cites
 - **Globe toggle** — enable/disable from the chat input area or Advanced Settings
 - **Smart prompting** — system prompt nudge instructs models to actively use their search tools
 - **Telegram bot support** — web search works in Telegram council and direct chat when enabled in desktop settings
