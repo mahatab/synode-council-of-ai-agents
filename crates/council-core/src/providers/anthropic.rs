@@ -35,9 +35,15 @@ impl AnthropicProvider {
             })
             .collect();
 
+        // Current Claude models think before answering, and thinking and web
+        // search both count against max_tokens. With a 4096 cap a reply could
+        // use the whole budget before writing any text, or stop mid-answer.
+        // Claude 3 models reject anything above 4096.
+        let max_tokens = if model.contains("claude-3") { 4096 } else { 32000 };
+
         let mut body = json!({
             "model": model,
-            "max_tokens": 4096,
+            "max_tokens": max_tokens,
             "messages": api_messages,
             "stream": true
         });
