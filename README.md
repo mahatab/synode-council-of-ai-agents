@@ -25,12 +25,6 @@
   <img src="docs/images/synode-tour.gif" alt="A tour of Synode: a council discussion ending in a master verdict, Direct Chat with a grid of models, local models through LM Studio, and the Telegram bot settings" width="800" />
 </p>
 
-<p align="center">
-  <strong>New in v0.5.1:</strong> internet access is on by default, the master model checks the council's claims on the web,<br />
-  and the verdict shows which model wrote it.
-  <a href="https://github.com/mahatab/synode-council-of-ai-agents/releases/tag/v0.5.1">Release notes</a>
-</p>
-
 ---
 
 Synode is a desktop app for **macOS and Windows** that assembles a **council of AI models** to collaboratively tackle your questions. Multiple models from different providers discuss the topic - either sequentially (building on each other) or independently (preventing groupthink) - then a **master model** synthesizes everything into a clear, actionable verdict. You can also switch to **Direct Chat** mode for 1-on-1 conversations with any individual model.
